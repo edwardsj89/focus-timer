@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Focus Timer Settings</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page">
+    <main class="settings-container">
+        <header>
+            <h1>Focus Timer Settings</h1>
+            <p class="muted">Configure your focus sessions.</p>
+        </header>
+
+        <form id="settingsForm" class="panel">
+
+            <label for="minMinutes">
+                Minimum duration (minutes)
+            </label>
+
+            <input type="number"
+                   id="minMinutes"
+                   min="5"
+                   max="1440"
+                   step="5"
+                   required>
+
+            <label for="maxMinutes">
+                Maximum duration (minutes)
+            </label>
+
+            <input type="number"
+                   id="maxMinutes"
+                   min="5"
+                   max="1440"
+                   step="5"
+                   required>
+
+            <label for="defaultMinutes">
+                Default duration (minutes)
+            </label>
+
+            <input type="number"
+                   id="defaultMinutes"
+                   min="5"
+                   max="1440"
+                   step="5"
+                   required>
+
+            <label class="checkbox-label">
+                <input type="checkbox"
+                       id="notificationsEnabled">
+
+                Enable completion notifications
+            </label>
+
+            <button type="submit"
+                    class="button primary full-width">
+                Save settings
+            </button>
+
+            <button type="button"
+                    id="resetButton"
+                    class="button secondary full-width">
+                Restore defaults
+            </button>
+
+            <p id="message" role="status"></p>
+        </form>
+    </main>
+
+    <script type="module" src="options.js"></script>
+</body>
+</html>

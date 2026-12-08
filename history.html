@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Focus Activity History</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="page">
+    <main class="history-container">
+        <header class="header">
+            <div>
+                <h1>Focus Activity History</h1>
+                <p class="muted">
+                    A record of your intentional focus sessions.
+                </p>
+            </div>
+
+            <div class="button-group">
+                <button id="exportJson"
+                        class="button primary">
+                    Export JSON
+                </button>
+
+                <button id="exportCsv"
+                        class="button secondary">
+                    Export CSV
+                </button>
+            </div>
+        </header>
+
+        <section class="summary history-summary panel">
+            <div>
+                <span class="muted">Total focused time</span>
+                <strong id="totalDuration">0s</strong>
+            </div>
+
+            <div>
+                <span class="muted">Completed sessions</span>
+                <strong id="completedSessions">0</strong>
+            </div>
+
+            <div>
+                <span class="muted">Stopped sessions</span>
+                <strong id="stoppedSessions">0</strong>
+            </div>
+
+            <div>
+                <span class="muted">Completion rate</span>
+                <strong id="completionRate">0%</strong>
+            </div>
+        </section>
+
+        <section class="panel">
+            <label for="searchInput">Search activities</label>
+
+            <input type="search"
+                   id="searchInput"
+                   placeholder="Search by area of focus...">
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Area of focus</th>
+                            <th>Started</th>
+                            <th>Ended</th>
+                            <th>Planned</th>
+                            <th>Actual</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="activityTable"></tbody>
+                </table>
+            </div>
+
+            <p id="emptyMessage" class="muted" hidden>
+                No matching activities found.
+            </p>
+        </section>
+
+        <p id="message" role="status"></p>
+    </main>
+
+    <script type="module" src="history.js"></script>
+</body>
+</html>

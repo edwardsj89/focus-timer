@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Focus Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="popup">
+
+    <header class="header">
+        <div>
+            <h1>Focus</h1>
+            <span class="muted">Make your time count.</span>
+        </div>
+
+        <button id="settingsButton"
+                class="button secondary small"
+                title="Settings">
+            Settings
+        </button>
+    </header>
+
+    <main>
+        <section class="panel">
+            <label for="focusInput">Area of focus</label>
+
+            <textarea
+                id="focusInput"
+                rows="2"
+                maxlength="500"
+                placeholder="What are you focusing on?"
+            ></textarea>
+
+            <div class="timer-container">
+                <div id="countdown" class="countdown">
+                    25:00
+                </div>
+
+                <div id="timerStatus"
+                     class="muted"
+                     role="status">
+                    Ready to focus
+                </div>
+            </div>
+
+            <div class="space-between">
+                <label for="durationSlider">
+                    Focus duration
+                </label>
+
+                <strong id="durationLabel">25 minutes</strong>
+            </div>
+
+            <input
+                type="range"
+                id="durationSlider"
+                min="5"
+                max="120"
+                step="5"
+                value="25"
+            >
+
+            <div class="space-between muted small-text">
+                <span id="minDurationLabel">5 min</span>
+                <span id="maxDurationLabel">120 min</span>
+            </div>
+
+            <button id="timerButton"
+                    class="button primary full-width">
+                Start focus
+            </button>
+
+            <div id="errorMessage"
+                 class="error"
+                 role="alert"></div>
+        </section>
+
+        <section class="panel">
+            <div class="space-between">
+                <h2>Today's activity</h2>
+
+                <button id="historyButton"
+                        class="link-button">
+                    View history
+                </button>
+            </div>
+
+            <div class="summary">
+                <div>
+                    <span class="muted">Focused time</span>
+                    <strong id="todayDuration">0s</strong>
+                </div>
+
+                <div>
+                    <span class="muted">Sessions</span>
+                    <strong id="todaySessions">0</strong>
+                </div>
+            </div>
+
+            <div id="recentActivities"
+                 class="activity-list"></div>
+        </section>
+    </main>
+
+    <script type="module" src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,400 @@
+:root {
+    color-scheme: light dark;
+
+    --background: #f4f5f7;
+    --surface: #ffffff;
+    --text: #172033;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --primary: #16a34a;
+    --primary-hover: #15803d;
+    --danger: #dc2626;
+    --danger-hover: #b91c1c;
+    --radius: 10px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #111827;
+        --surface: #1f2937;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #374151;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--background);
+}
+
+body.popup {
+    width: 360px;
+    padding: 16px;
+}
+
+body.page {
+    padding: 32px 20px;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    font-size: 22px;
+    font-weight: 650;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small-text {
+    font-size: 11px;
+}
+
+.panel {
+    padding: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+textarea,
+button {
+    font: inherit;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="search"],
+textarea {
+    display: block;
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    background: var(--background);
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 60px;
+    max-height: 150px;
+}
+
+input[type="range"] {
+    width: 100%;
+    margin: 8px 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+input:disabled,
+textarea:disabled {
+    opacity: 0.7;
+}
+
+.timer-container {
+    text-align: center;
+    padding: 22px 0;
+}
+
+.countdown {
+    font-size: 52px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    color: var(--primary);
+}
+
+.space-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.space-between label {
+    margin-bottom: 0;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.button.primary {
+    color: #ffffff;
+    background: var(--primary);
+}
+
+.button.primary:hover {
+    background: var(--primary-hover);
+}
+
+.button.danger {
+    color: #ffffff;
+    background: var(--danger);
+}
+
+.button.danger:hover {
+    background: var(--danger-hover);
+}
+
+.button.secondary {
+    color: var(--text);
+    border-color: var(--border);
+    background: var(--surface);
+}
+
+.button.secondary:hover {
+    background: var(--background);
+}
+
+.button.small {
+    padding: 6px 10px;
+    font-size: 11px;
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.full-width {
+    width: 100%;
+}
+
+#timerButton {
+    margin-top: 18px;
+    padding: 12px;
+}
+
+.link-button {
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    font-size: 12px;
+    padding: 0;
+}
+
+.summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.summary > div {
+    display: flex;
+    flex-direction: column;
+}
+
+.summary strong {
+    font-size: 20px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.activity-list {
+    margin-top: 12px;
+}
+
+.activity-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+}
+
+.activity-description {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.activity-description strong {
+    overflow-wrap: anywhere;
+}
+
+.activity-row > strong {
+    flex-shrink: 0;
+}
+
+.error {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+.success {
+    color: var(--primary);
+    font-size: 12px;
+}
+
+#errorMessage:not(:empty),
+#message:not(:empty) {
+    margin-top: 10px;
+}
+
+.settings-container {
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.settings-container header {
+    margin-bottom: 24px;
+}
+
+.settings-container input[type="number"] {
+    margin-bottom: 16px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 16px 0;
+    font-weight: 400;
+}
+
+.settings-container .button {
+    margin-top: 8px;
+}
+
+.history-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.history-summary {
+    flex-wrap: wrap;
+    padding: 24px;
+}
+
+.history-summary strong {
+    font-size: 28px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.table-container {
+    overflow-x: auto;
+    margin-top: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+}
+
+th {
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+td:first-child {
+    min-width: 180px;
+    overflow-wrap: anywhere;
+    max-width: 400px;
+}
+
+td:not(:first-child) {
+    white-space: nowrap;
+}
+
+.status-completed {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.status-stopped {
+    color: var(--muted);
+}
+
+.status-running {
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+#emptyMessage {
+    padding: 20px 0;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    body.page {
+        padding: 16px;
+    }
+
+    .page .header {
+        flex-wrap: wrap;
+    }
+}

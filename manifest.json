@@ -1,0 +1,31 @@
+{
+    "manifest_version": 3,
+    "name": "Focus Timer",
+    "version": "1.0.0",
+    "description": "Track intentional focus sessions and build a personal productivity log.",
+    "minimum_chrome_version": "120",
+    "permissions": [
+        "storage",
+        "alarms",
+        "notifications"
+    ],
+    "background": {
+        "service_worker": "background.js",
+        "type": "module"
+    },
+    "action": {
+        "default_title": "Focus Timer",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "options_page": "options.html",
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    }
+}
